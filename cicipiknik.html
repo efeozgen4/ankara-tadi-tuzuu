@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cici Piknik - Ankara'nın Tadı Tuzu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { cream: '#F4EFE6', slate: '#2C3E50', brandRed: '#D93829', urbanGray: '#5A5E63' }, fontFamily: { sans: ['Space Grotesk', 'sans-serif'], serif: ['Playfair Display', 'serif'] } } } }
+    </script>
+    <style>
+        .fade-in { animation: fadeIn 1.2s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-400 { animation-delay: 0.4s; }
+        
+        .hover-underline { position: relative; }
+        .hover-underline::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #D93829; transition: width 0.3s ease; }
+        .hover-underline:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-cream text-slate font-sans antialiased selection:bg-brandRed selection:text-cream min-h-screen flex flex-col relative">
+
+    <!-- Üst Menü -->
+    <nav class="relative z-10 w-full px-8 md:px-16 py-8 flex justify-between items-center border-b border-slate/10">
+        <a href="index.html#rota" class="w-auto h-12 flex items-center group cursor-pointer">
+            <svg class="w-5 h-5 mr-3 text-slate group-hover:text-brandRed transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            <span class="font-bold tracking-[0.2em] uppercase text-xs hover-underline transition-colors">Arşive Dön</span>
+        </a>
+        <div class="font-bold tracking-[0.2em] text-xs uppercase text-urbanGray">
+            [ Arşiv İndeksi : 06 ]
+        </div>
+    </nav>
+
+    <!-- Ana İçerik (Dikey Poster Düzeni) -->
+    <main class="relative z-10 flex-grow w-full px-8 md:px-16 lg:px-24 pt-16 pb-0 flex flex-col">
+        
+        <!-- ÜST KISIM: Tipografi, Açıklama ve Adres -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 mb-16 lg:mb-24">
+            
+            <!-- Sol Sütun: Dev Başlık -->
+            <div class="lg:col-span-7 flex flex-col fade-in">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="h-[2px] w-8 bg-brandRed"></div>
+                    <span class="font-bold tracking-[0.2em] text-xs uppercase text-brandRed">Kumrular / Kızılay</span>
+                </div>
+                <h1 class="text-[5.5rem] md:text-[8rem] lg:text-[10rem] font-bold uppercase tracking-tighter leading-[0.80] text-slate">
+                    Cici <br> <span class="text-brandRed">Piknik</span>
+                </h1>
+            </div>
+
+            <!-- Sağ Sütun: Metin ve Saf Adres -->
+            <div class="lg:col-span-5 flex flex-col justify-end fade-in delay-200">
+                <p class="font-serif italic text-2xl text-slate leading-relaxed mb-6">
+                    Kızılay'ın koşturmacasında değişmeyen tat ve ayaküstü lezzet durağı.
+                </p>
+                <p class="font-sans text-base text-urbanGray leading-relaxed mb-12">
+                    Başkentin en hareketli noktasında, zamanın hem çok hızlı aktığı hem de lezzet hafızası açısından adeta durduğu ikonik bir mekan. Kızılay'da yolu kesişen her neslin mutlaka uğradığı, ayakta atıştırılan o meşhur dönerin ve sosislinin tadı, şehrin gri silüetine renk katan kentsel bir demirbaştır.
+                </p>
+
+                <!-- Jilet gibi adres -->
+                <div class="border-t border-slate/20 pt-6">
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.3em] text-urbanGray mb-3">Lokayon</h4>
+                    <p class="font-sans text-lg text-slate leading-snug">
+                        Kızılay, Kumrular Cd. No:8 <br>
+                        06420 Çankaya/Ankara
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ALT KISIM: Uçtan Uca Sinematik Fotoğraf -->
+        <div class="w-full h-[50vh] md:h-[60vh] bg-slate relative overflow-hidden group fade-in delay-400 -mx-8 md:-mx-16 lg:-mx-24 w-[calc(100%+4rem)] md:w-[calc(100%+8rem)] lg:w-[calc(100%+12rem)] border-t-2 border-slate">
+            
+            <!-- Ana sayfadaki 06 numaralı görseli yüksek çözünürlüklü olarak çektim -->
+            <img src="piknik.jpg" 
+                 alt="Cici Piknik" 
+                 class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105">
+                 
+            
+        </div>
+
+    </main>
+
+</body>
+</html>

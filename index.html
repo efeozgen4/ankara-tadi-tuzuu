@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankara'nın Tadı Tuzu - Kentsel Bellek</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { cream: '#F4EFE6', slate: '#2C3E50', brandRed: '#D93829', urbanGray: '#5A5E63' }, fontFamily: { sans: ['Space Grotesk', 'sans-serif'], serif: ['Playfair Display', 'serif'] } } } }
+    </script>
+    <style>
+        .fade-in { animation: fadeIn 1.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); }
+        .hover-underline { position: relative; }
+        .hover-underline::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #D93829; transition: width 0.3s ease; }
+        .hover-underline:hover::after { width: 100%; }
+        
+        .archive-card { transition: all 0.4s ease; text-decoration: none; }
+        .archive-card:hover { background-color: #D93829; color: #F4EFE6; border-color: #D93829; transform: translateY(-5px); }
+        .archive-card:hover .card-text { color: #F4EFE6; }
+        .card-img { filter: grayscale(100%); transition: all 0.5s ease; }
+        .archive-card:hover .card-img { filter: grayscale(0%); transform: scale(1.05); }
+        
+        .swiss-input { background: transparent; border: none; border-bottom: 2px solid #5A5E63; border-radius: 0; color: #F4EFE6; transition: all 0.3s ease; }
+        .swiss-input:focus { outline: none; border-bottom-color: #D93829; }
+        .swiss-input::placeholder { color: #5A5E63; opacity: 0.7; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-cream text-slate font-sans antialiased selection:bg-brandRed selection:text-cream min-h-screen flex flex-col relative">
+
+    <!-- 1. EKRAN: HERO -->
+    <div class="relative min-h-screen flex flex-col">
+        <div class="absolute inset-0 z-0 opacity-10 mix-blend-multiply bg-[url('https://images.unsplash.com/photo-1596395819057-cb3783285ce6?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center"></div>
+
+        <nav class="relative z-10 w-full px-8 md:px-16 py-8 flex justify-between items-center">
+            <div class="w-64 h-24 flex items-center">
+                 <img src="logokeçi.png" onerror="this.onerror=null; this.src='logo.jpg'; this.onerror=function(){this.onerror=null; this.src='image_56755b.png';}" alt="Ankara'nın Tadı Tuzu Logo" class="max-h-full object-contain"> 
+            </div>
+            <div class="hidden md:flex space-x-12 text-sm font-bold tracking-[0.2em] uppercase text-urbanGray">
+                <a href="#konsept" class="hover-underline transition-colors duration-300 hover:text-brandRed">Konsept</a>
+                <a href="#rota" class="hover-underline transition-colors duration-300 hover:text-brandRed">Rotamız</a>
+                <a href="#katil" class="hover-underline transition-colors duration-300 hover:text-brandRed">Arşive Katıl</a>
+            </div>
+        </nav>
+
+        <main class="relative z-10 flex-grow flex flex-row px-8 md:px-16 lg:px-24 fade-in pb-20">
+            <div class="hidden lg:flex flex-col items-center mr-16 mt-12 space-y-8 opacity-60">
+                <div class="h-32 w-[1px] bg-brandRed"></div>
+                <span class="vertical-text text-xs tracking-[0.3em] font-bold text-urbanGray uppercase">Est. 2026 — Ankara, TR</span>
+                <div class="h-16 w-[1px] bg-slate"></div>
+            </div>
+
+            <div class="flex flex-col justify-center max-w-6xl w-full">
+                <div class="flex items-center space-x-4 mb-6 mt-12">
+                    <div class="h-[2px] w-12 bg-brandRed"></div>
+                    <p class="font-serif italic text-urbanGray text-xl md:text-2xl">Kentsel Hafızayı Yeniden Tat.</p>
+                </div>
+                <h1 class="text-6xl md:text-[7rem] lg:text-[8.5rem] font-bold leading-[0.85] tracking-tighter uppercase mb-12">
+                    Ankara'nın <br> <span class="text-brandRed">Tadı</span><br> Tuzu
+                </h1>
+                <div class="flex flex-col md:flex-row md:items-center space-y-8 md:space-y-0 md:space-x-12 mt-4">
+                    <a href="#rota" class="inline-flex items-center justify-center bg-slate text-cream px-10 py-5 text-sm md:text-base font-bold uppercase tracking-[0.15em] hover:bg-brandRed hover:text-cream transition-all duration-300 shadow-[6px_6px_0px_0px_rgba(217,56,41,1)] hover:shadow-none hover:translate-x-[6px] hover:translate-y-[6px]">
+                        Keşfe Başla
+                        <svg class="w-5 h-5 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                    <p class="text-urbanGray font-serif text-lg max-w-md border-l border-brandRed pl-6">
+                        Şehrin sert ve gri yüzünün arkasındaki sıcak, birleştirici gastronomi kültürünü keşfedin. Her tabak bir hikaye, her mekan bir hatıra.
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 1.5 EKRAN: KONSEPT -->
+    <section id="konsept" class="relative z-20 bg-cream px-8 md:px-16 lg:px-24 py-32 border-t-2 border-slate flex flex-col lg:flex-row gap-16 lg:gap-24 overflow-hidden">
+        <div class="lg:w-1/2 flex flex-col justify-center reveal">
+            <div class="flex items-center space-x-4 mb-6">
+                <div class="h-[2px] w-12 bg-brandRed"></div>
+                <span class="font-bold tracking-[0.2em] text-xs uppercase text-brandRed">Manifesto</span>
+            </div>
+            <h2 class="text-6xl md:text-7xl lg:text-[6rem] font-bold tracking-tighter uppercase leading-[0.95]">
+                <span class="text-slate block mb-1">Mekanlar</span>
+                <span class="text-slate block mb-1">Binalardan</span>
+                <span class="text-brandRed block">Fazlasıdır.</span>
+            </h2>
+        </div>
+        <div class="lg:w-1/2 flex flex-col justify-center border-l border-slate/20 pl-8 lg:pl-16 reveal">
+            <p class="font-serif italic text-3xl md:text-4xl text-slate leading-tight mb-8">
+                "Bir şehir sadece beton, asfalt ve bürokrasiden ibaret değildir. Gerçek kimliği, o sert silüetin arkasındaki sıcak gastronomi kültüründe yatar."
+            </p>
+            <p class="font-sans text-base md:text-lg text-urbanGray leading-relaxed mb-6">
+                Bu arşiv, Ankara'nın sokak aralarında, eski pasajlarında ve tarihi meydanlarında yaşayan lezzet miraslarını belgelemek için tasarlandı. Amacımız, hızla değişen kentsel dokuya ve unutulmaya yüz tutan değerlere inat, damak hafızamızı ve o mekanların ruhunu dijital bir anıta dönüştürmektir.
+            </p>
+            <p class="font-sans text-base md:text-lg text-urbanGray leading-relaxed mb-10">
+                Geleneksel esnaf lokantalarından köşebaşı simitçilerine, yıllanmış dönercilerden şehrin kendine has Aspava kültürüne kadar uzanan bu rota; sadece bir yeme içme rehberi değil, kentin sosyal tarihine tutulan bir ayna niteliğindedir.
+            </p>
+            <div class="h-[3px] w-16 bg-brandRed"></div>
+        </div>
+    </section>
+
+    <!-- 2. EKRAN: ROTAMIZ -->
+    <section id="rota" class="relative z-20 bg-cream px-8 md:px-16 lg:px-24 py-32 border-t-2 border-slate overflow-hidden">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b-2 border-slate pb-8 reveal">
+            <div>
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tighter uppercase text-slate">Bellek <span class="text-brandRed">Rotası</span></h2>
+                <p class="font-serif italic text-urbanGray mt-4 text-xl">Şehrin ikonik lezzet koordinatları</p>
+            </div>
+            <div class="mt-6 md:mt-0 font-bold tracking-[0.2em] text-xs uppercase text-urbanGray">
+                [ Arşiv İndeksi : 01-09 ]
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <!-- TÜM KARTLAR A ETİKETİNE (LİNKE) ÇEVRİLDİ -->
+            
+            <a href="mutlu.html" class="archive-card border-2 border-slate p-4 cursor-pointer group flex flex-col min-h-[420px] reveal">
+                <div class="w-full h-48 border border-slate mb-6 overflow-hidden relative bg-slate"><img src="döner.jpg" class="card-img w-full h-full object-cover"></div>
+                <div class="flex flex-col flex-grow justify-between px-2 pb-2">
+                    <div class="flex justify-between items-start mb-4"><h3 class="text-2xl md:text-3xl font-bold uppercase tracking-tight card-text text-slate pr-2">Mutlu Döner</h3><span class="font-serif italic text-2xl card-text text-slate">01</span></div>
+                    <p class="font-serif text-base card-text text-urbanGray group-hover:text-cream/90">Ankara yaprak dönerinin efsanevi duraklarından biri, ustalık eseri.</p>
+                </div>
+            </a>
+            
+            <a href="cankaya.html" class="archive-card border-2 border-slate p-4 cursor-pointer group flex flex-col min-h-[420px] reveal">
+                <div class="w-full h-48 border border-slate mb-6 overflow-hidden relative bg-slate"><img src="cankayayemek.jpg" class="card-img w-full h-full object-cover"></div>
+                <div class="flex flex-col flex-grow justify-between px-2 pb-2">
+                    <div class="flex justify-between items-start mb-4"><h3 class="text-2xl md:text-3xl font-bold uppercase tracking-tight card-text text-slate pr-2">Çankaya Lokantası</h3><span class="font-serif italic text-2xl card-text text-slate">02</span></div>
+                    <p class="font-serif text-base card-text text-urbanGray group-hover:text-cream/90">Geleneksel tencere yemeği kültürünün yaşatıldığı tarihi mekan.</p>
+                </div>
+            </a>
+            
+            <a href="dursun.html" class="archive-card border-2 border-slate p-4 cursor-pointer group flex flex-col min-h-[420px] reveal">
+                <div class="w-full h-48 border border-slate mb-6 overflow-hidden relative bg-slate"><img src="kofte.jpg" class="card-img w-full h-full object-cover"></div>
+                <div class="flex flex-col flex-grow justify-between px-2 pb-2">
+                    <div class="flex justify-between items-start mb-4"><h3 class="text-2xl md:text-3xl font-bold uppercase tracking-tight card-text text-slate pr-2">Dursun Usta</h3><span class="font-serif italic text-2xl card-text text-slate">03</span></div>
+                    <p class="font-serif text-base card-text text-urbanGray group-hover:text-cream/90">Yılların tecrübesiyle şekillenen, kentin saklı kalmış lezzet ustası.</p>
+                </div>
+            </a>
+            
+            <a href="bogazici.html" class="archive-card border-2 border-slate p-4 cursor-pointer group flex flex-col min-h-[420px] reveal">
+                <div class="w-full h-48 border border-slate mb-6 overflow-hidden relative bg-slate"><img src="boga.jpg" class="card-img w-full h-full object-cover"></div>
+                <div class="flex flex-col flex-grow justify-between px-2 pb-2">
+                    <div class="flex justify-between items-start mb-4"><h3 class="text-2xl md:text-3xl font-bold uppercase tracking-tight card-text text-slate pr-2">Boğaziçi Lokantası</h3><span class="font-serif italic text-2xl card-text text-slate">04</span></div>
+                    <p class="font-serif text-base card-text text-urbanGray group-hover:text-cream/90">Ulus'un kalbinde, Ankara mutfağının vazgeçilmez köklü adresi.</p>
+                </div>
+            </a>
+            
+            <a href="cicim.html" class="archive-card border-2 border-slate p-4 cursor-pointer group flex flex-col min-h-[420px] reveal">
+                <div class="w-full h-48 border border-slate mb-6 overflow-hidden relative bg-slate"><img src="esnaf.jpg" class="card-img w-full h-full object-cover"></div>
+                <div class="flex flex-col flex-grow justify-between px-2 pb-2">
+                    <div class="flex justify-between items-start mb-4"><h3 class="text-2xl md:text-3xl font-bold uppercase tracking-tight card-text text-slate pr-2">Tarihi Cicim Lokantası</h3><span class="font-serif italic text-2xl card-text text-slate">05</span></div>
+                    <p class="font-serif text-base card-text text-urbanGray group-hover:text-cream/90">Geçmişten günümüze uzanan, kentsel belleğin en lezzetli tanıklarından.</p>
+                </div>
+            </a>
+            
+            <a href="cicipiknik.html" class="archive-card border-2 border-slate p-4 cursor-pointer group flex flex-col min-h-[420px] reveal">
+                <div class="w-full h-48 border border-slate mb-6 overflow-hidden relative bg-slate"><img src="cicidoner.jpg" class="card-img w-full h-full object-cover"></div>
+                <div class="flex flex-col flex-grow justify-between px-2 pb-2">
+                    <div class="flex justify-between items-start mb-4"><h3 class="text-2xl md:text-3xl font-bold uppercase tracking-tight card-text text-slate pr-2">Cici Piknik</h3><span class="font-serif italic text-2xl card-text text-slate">06</span></div>
+                    <p class="font-serif text-base card-text text-urbanGray group-hover:text-cream/90">Kızılay'ın koşturmacasında değişmeyen tat ve ayaküstü lezzet durağı.</p>
+                </div>
+            </a>
+            
+            <a href="goksu.html" class="archive-card border-2 border-slate p-4 cursor-pointer group flex flex-col min-h-[420px] reveal">
+                <div class="w-full h-48 border border-slate mb-6 overflow-hidden relative bg-slate"><img src="goksu.jpg" class="card-img w-full h-full object-cover"></div>
+                <div class="flex flex-col flex-grow justify-between px-2 pb-2">
+                    <div class="flex justify-between items-start mb-4"><h3 class="text-2xl md:text-3xl font-bold uppercase tracking-tight card-text text-slate pr-2">Göksu Lokantası</h3><span class="font-serif italic text-2xl card-text text-slate">07</span></div>
+                    <p class="font-serif text-base card-text text-urbanGray group-hover:text-cream/90">Şehrin klasikleşmiş lezzetlerini ağırbaşlı bir dokunuşla sunan kült mekan.</p>
+                </div>
+            </a>
+            
+            <a href="aspava.html" class="archive-card border-2 border-slate p-4 cursor-pointer group flex flex-col min-h-[420px] reveal">
+                <div class="w-full h-48 border border-slate mb-6 overflow-hidden relative bg-slate"><img src="hassas.jpeg" class="card-img w-full h-full object-cover"></div>
+                <div class="flex flex-col flex-grow justify-between px-2 pb-2">
+                    <div class="flex justify-between items-start mb-4"><h3 class="text-2xl md:text-3xl font-bold uppercase tracking-tight card-text text-slate pr-2">Hassas Özçelik Aspava</h3><span class="font-serif italic text-2xl card-text text-slate">08</span></div>
+                    <p class="font-serif text-base card-text text-urbanGray group-hover:text-cream/90">Ankara'nın kendine has Aspava kültürünün, bol ikramlı samimi sofrası.</p>
+                </div>
+            </a>
+            
+            <a href="zafer.html" class="archive-card border-2 border-slate p-4 cursor-pointer group flex flex-col min-h-[420px] reveal">
+                <div class="w-full h-48 border border-slate mb-6 overflow-hidden relative bg-slate"><img src="zafer.webp" class="card-img w-full h-full object-cover"></div>
+                <div class="flex flex-col flex-grow justify-between px-2 pb-2">
+                    <div class="flex justify-between items-start mb-4"><h3 class="text-2xl md:text-3xl font-bold uppercase tracking-tight card-text text-slate pr-2">Zafer Simit</h3><span class="font-serif italic text-2xl card-text text-slate">09</span></div>
+                    <p class="font-serif text-base card-text text-urbanGray group-hover:text-cream/90">Sokağın ritmini belirleyen, kentin en ikonik ve taze çıtır lezzeti.</p>
+                </div>
+            </a>
+            
+        </div>
+    </section>
+
+    <!-- 3. EKRAN: ARŞİVE KATIL (FORM) -->
+    <section id="katil" class="relative z-20 bg-slate text-cream px-8 md:px-16 lg:px-24 py-32 border-t-4 border-brandRed flex flex-col lg:flex-row gap-16 overflow-hidden">
+        <div class="lg:w-1/2 flex flex-col justify-center reveal">
+            <div class="flex items-center space-x-4 mb-6">
+                <div class="h-[2px] w-12 bg-brandRed"></div>
+                <p class="font-serif italic text-urbanGray text-xl">Sıra Sende.</p>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-bold tracking-tighter uppercase mb-8">
+                Arşive <br> <span class="text-brandRed">İz</span> Bırak
+            </h2>
+            <p class="font-serif text-lg text-cream/80 max-w-md mb-12 border-l border-brandRed pl-6">
+                Şehrin belleği, sokakta yaşayanların anılarıyla şekillenir. Senin için unutulmaz olan o Ankara lezzetini, o gizli köşeyi ya da o masadaki hatıranı bizimle paylaş.
+            </p>
+        </div>
+
+        <div class="lg:w-1/2 flex flex-col justify-center reveal">
+            <form class="flex flex-col space-y-10">
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold tracking-[0.2em] uppercase text-brandRed mb-2">Adın</label>
+                    <input type="text" id="nameInput" placeholder="Kentsel gezgin..." class="swiss-input py-3 text-xl font-serif w-full">
+                </div>
+                
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold tracking-[0.2em] uppercase text-brandRed mb-2">Mekan Adı & Konumu</label>
+                    <input type="text" id="placeInput" placeholder="Örn: X Büfe, Ayrancı..." class="swiss-input py-3 text-xl font-serif w-full">
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold tracking-[0.2em] uppercase text-brandRed mb-2">Bellek Kaydın (Anın)</label>
+                    <textarea rows="3" id="memoryInput" placeholder="O gün o tabakta ne vardı? Şehir nasıl kokuyordu?..." class="swiss-input py-3 text-xl font-serif w-full resize-none"></textarea>
+                </div>
+
+                <button type="button" id="submitBtn" class="mt-8 self-start inline-flex items-center justify-center bg-brandRed text-cream px-12 py-5 text-sm font-bold uppercase tracking-[0.2em] hover:bg-cream hover:text-slate transition-all duration-300">
+                    <span id="btnText">Kayıt Gönder</span>
+                    <svg id="btnIcon" class="w-5 h-5 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- YUKARI ÇIK BUTONU -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-brandRed text-cream p-4 opacity-0 invisible transition-all duration-300 shadow-[6px_6px_0px_0px_rgba(44,62,80,1)] hover:bg-slate hover:shadow-none hover:translate-x-[6px] hover:translate-y-[6px] z-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <script>
+        if (history.scrollRestoration) { history.scrollRestoration = 'manual'; }
+        window.scrollTo(0, 0);
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const backToTopBtn = document.getElementById("backToTop");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 500) {
+                    backToTopBtn.classList.remove("opacity-0", "invisible");
+                    backToTopBtn.classList.add("opacity-100", "visible");
+                } else {
+                    backToTopBtn.classList.add("opacity-0", "invisible");
+                    backToTopBtn.classList.remove("opacity-100", "visible");
+                }
+            });
+            backToTopBtn.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active'); 
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('.reveal').forEach((el) => { observer.observe(el); });
+
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            const nameInput = document.getElementById('nameInput');
+            const placeInput = document.getElementById('placeInput');
+            const memoryInput = document.getElementById('memoryInput');
+
+            submitBtn.addEventListener('click', function() {
+                if(!nameInput.value || !placeInput.value || !memoryInput.value) {
+                    btnText.innerText = "Alanları Doldurunuz!";
+                    setTimeout(() => { btnText.innerText = "Kayıt Gönder"; }, 2000);
+                    return;
+                }
+                const originalText = btnText.innerText;
+                btnText.innerText = 'Arşive İletiliyor...';
+                btnIcon.classList.add('hidden');
+                submitBtn.classList.add('opacity-70', 'cursor-not-allowed', 'pointer-events-none');
+                setTimeout(() => {
+                    btnText.innerText = 'Kayıt Arşive İşlendi ✓';
+                    submitBtn.classList.remove('bg-brandRed', 'opacity-70', 'cursor-not-allowed', 'pointer-events-none');
+                    submitBtn.classList.add('bg-cream', 'text-slate');
+                    nameInput.value = '';
+                    placeInput.value = '';
+                    memoryInput.value = '';
+                    setTimeout(() => {
+                        btnText.innerText = originalText;
+                        btnIcon.classList.remove('hidden');
+                        submitBtn.classList.add('bg-brandRed');
+                        submitBtn.classList.remove('bg-cream', 'text-slate');
+                    }, 3000);
+                }, 1500); 
+            });
+        });
+    </script>
+</body>
+</html>
